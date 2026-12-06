@@ -83,6 +83,8 @@ input[type="text"]:focus {
     outline: none;
 }
 
+small { color:#888; }
+
 /* Toggle Switch */
 .toggle-switch {
     display: flex;
