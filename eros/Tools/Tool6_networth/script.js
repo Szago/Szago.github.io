@@ -39,9 +39,22 @@ function calculateNetWorth() {
     const useAbbreviatedDisplay = globalAbbreviationEnabled();
 
     // Parse levels: split by comma, remove whitespace, filter out non-numbers
-    const levelsArray = levelInput.split(',')
+    const rawArray = levelInput.split(',');
+    levelsArray = rawArray
         .map(lvl => parseInt(lvl.trim()))
         .filter(lvl => !isNaN(lvl) && lvl > 0);
+
+    //  check for levels with multipliers, and add copies to the main array
+    const multiLevelsArray = rawArray.filter(s => s.includes('*'));
+    multiLevelsArray.forEach((expr, index) => {
+      pair = expr.split('*');
+      lvl = parseInt(pair[0]);
+      n = parseInt(pair[1]);
+      if (!isNaN(n) && !isNaN(lvl) && lvl > 0 && n > 1) {
+        // subtract 1 because parseInt already converted "lvl*n" -> lvl once in the first pass
+        levelsArray.push(...(Array(n-1).fill(lvl)));
+      }
+    });
 
     if (levelsArray.length === 0) {
         resultElement.textContent = "0";
